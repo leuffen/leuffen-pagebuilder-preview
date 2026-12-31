@@ -1,6 +1,8 @@
 name: Publish
 
 on:
+  schedule:
+    - cron: '57 4 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -36,6 +38,8 @@ jobs:
           context: .
           file: container/Dockerfile
           push: true
+          pull: ${{ github.event_name == 'schedule' }}
+          no-cache: ${{ github.event_name == 'schedule' }}
           tags: ghcr.io/${{ github.repository }}:unstable
           secret-envs: composer_auth=COMPOSER_AUTH
           cache-from: type=gha,scope=worker
